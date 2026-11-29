@@ -140,7 +140,21 @@ function brainFeatures(d) {
   const poZ = -0.62 - 0.12 * d.y;
   const parietoOccipital = gauss(d.z - poZ, 0.04) * smoothstep(0.1, 0.5, d.y) * smoothstep(0.06, 0.2, Math.abs(d.x));
 
-  return { sylvian, temporal, orbital, longitudinal, ventral, central, parietoOccipital };
+  // Giros precentral y poscentral, a ambos lados del surco central.
+  const precentral = gauss(d.z - (centralZ - 0.11), 0.055) * smoothstep(-0.05, 0.3, d.y) * lateral;
+  const postcentral = gauss(d.z - (centralZ + 0.12), 0.055) * smoothstep(-0.05, 0.3, d.y) * lateral;
+
+  // Surcos temporales: dan al lóbulo temporal una escala y textura menos uniformes.
+  const superiorTemporal = gauss(d.y + 0.18 - 0.12 * d.z, 0.045) * lateral * smoothstep(-0.45, 0.45, d.z);
+  const inferiorTemporal = gauss(d.y + 0.7 - 0.08 * d.z, 0.045) * lateral * smoothstep(-0.35, 0.55, d.z);
+
+  // Surco calcarino y delimitación occipital posterior.
+  const calcarine = gauss(d.y + 0.02 * d.z - 0.18, 0.05) * gauss(d.z + 0.82, 0.18) * smoothstep(-0.65, -0.25, d.y);
+
+  return {
+    sylvian, temporal, orbital, longitudinal, ventral, central, parietoOccipital,
+    precentral, postcentral, superiorTemporal, inferiorTemporal, calcarine,
+  };
 }
 
 /** Factor radial de la forma cerebral; `k` escala los rasgos (0 = elipsoide lisa). */
@@ -153,6 +167,11 @@ function radialFromFeatures(f, k = 1) {
     - 0.22 * f.ventral
     - 0.06 * f.central
     - 0.05 * f.parietoOccipital
+    - 0.018 * f.superiorTemporal
+    - 0.014 * f.inferiorTemporal
+    - 0.035 * f.calcarine
+    + 0.018 * f.precentral
+    + 0.018 * f.postcentral
   );
 }
 
@@ -170,6 +189,9 @@ function makeBrainPost(taper = 1, flat = 1) {
     p.x *= 1 - 0.22 * taper * smoothstep(0, 1, nz) - 0.08 * taper * smoothstep(0, 1, -nz);
     p.y *= 1 - 0.12 * taper * smoothstep(0.3, 1, nz); // polo frontal algo más bajo
     p.y *= 1 - 0.25 * flat * smoothstep(0, 0.5, nyNeg);
+    // Abre ligeramente la cisura longitudinal sobre el dorso cerebral.
+    const midline = smoothstep(-0.15, 0.55, p.y / radii[1]) * smoothstep(-0.5, 0.2, p.z / radii[2]);
+    p.x += Math.sign(p.x || 1) * 0.018 * taper * midline;
   };
 }
 
@@ -275,8 +297,12 @@ function buildCortex(def) {
       post: makeBrainPost(1, 1),
       shade: (d) => {
         const { features: f, primary, secondary } = sample(d);
-        const fissure = Math.max(f.sylvian, f.longitudinal, 0.8 * f.central, 0.8 * f.parietoOccipital);
-        return 1 - 0.36 * primary - 0.16 * secondary - 0.4 * fissure;
+        const fissure = Math.max(
+          f.sylvian, f.longitudinal, 0.8 * f.central, 0.8 * f.parietoOccipital,
+          0.7 * f.superiorTemporal, 0.7 * f.inferiorTemporal, 0.8 * f.calcarine,
+        );
+        const gyri = 0.025 * (f.precentral + f.postcentral);
+        return 1 - 0.36 * primary - 0.16 * secondary - 0.4 * fissure + gyri;
       },
     },
   );
@@ -301,6 +327,12 @@ function buildWhiteMatter(def) {
   addTube(group, createMaterial(def), def.id, [
     [0, 0.2, 0.58], [0, 0.4, 0.42], [0, 0.5, 0.05], [0, 0.42, -0.4], [0, 0.22, -0.6],
   ], 0.05, { scaleX: 3.4, structureId: 'corpusCallosum' });
+
+  // Fórnix: tracto bilateral en forma de arco implicado en el circuito de memoria.
+  addTube(group, createMaterial(def), def.id, [
+    [-0.32, 0.12, 0.28], [-0.2, 0.28, 0.16], [0, 0.34, 0.04],
+    [0.2, 0.28, 0.16], [0.32, 0.12, 0.28],
+  ], 0.022, { structureId: 'fornix' });
   return group;
 }
 
@@ -322,6 +354,8 @@ function buildDeepStructures(def) {
     ellipsoid('putamen', [0.09, 0.16, 0.22], 14, [0.46 * side, 0.03, 0.15]);
     ellipsoid('globusPallidus', [0.06, 0.1, 0.14], 12, [0.34 * side, 0.02, 0.1]);
     ellipsoid('amygdala', [0.08, 0.08, 0.09], 10, [0.42 * side, -0.46, 0.28]);
+    ellipsoid('hypothalamus', [0.08, 0.07, 0.11], 10, [0.13 * side, -0.23, 0.08]);
+    ellipsoid('lateralVentricle', [0.08, 0.09, 0.28], 12, [0.27 * side, 0.12, 0.02]);
 
     // Núcleo caudado: forma de "C" que rodea al tálamo.
     addTube(group, materialFor('caudate'), def.id, [
@@ -334,6 +368,8 @@ function buildDeepStructures(def) {
       [0.36, -0.36, -0.4], [0.47, -0.43, -0.16], [0.5, -0.47, 0.08], [0.44, -0.46, 0.24],
     ], 0.05, { side, structureId: 'hippocampus' });
   }
+  ellipsoid('pinealGland', [0.045, 0.045, 0.055], 10, [0, -0.02, -0.32]);
+  ellipsoid('thirdVentricle', [0.055, 0.1, 0.16], 12, [0, -0.02, -0.08]);
   return group;
 }
 
@@ -351,23 +387,27 @@ function buildBrainstemCerebellum(def) {
   const stem = new THREE.LatheGeometry(profile, 36);
   addMesh(group, stem, createMaterial(def), def.id, [0, -0.5, -0.12], [0.3, 0, 0], 'brainstem');
 
-  // Cerebelo: hemisferios con folia fina (láminas casi paralelas), colgado bajo el occipital.
-  const foliaPhase = (d) => Math.sin(46 * (d.y + 0.04 * d.z * d.z + 0.03 * Math.abs(d.x)));
-  const cerebellum = createDeformedEllipsoid(
-    [0.5, 0.2, 0.32], 60,
-    (d) => {
-      const valley = smoothstep(0.3, 1, -foliaPhase(d));
-      const posteriorNotch = gauss(d.x, 0.05) * smoothstep(-0.1, -0.7, d.z);
-      const anteriorNotch = gauss(d.x, 0.18) * smoothstep(0.3, 0.8, d.z);
-      return 1 - 0.02 * valley - 0.06 * posteriorNotch - 0.15 * anteriorNotch;
-    },
-    {
-      post: (p) => { if (p.y > 0) p.y *= 0.7; },
-      shade: (d) => 1 - 0.3 * smoothstep(0.3, 1, -foliaPhase(d)),
-    },
-  );
-  applyVertexShading(cerebellum, def.color);
-  addMesh(group, cerebellum, createMaterial(def, { vertexColors: true }), def.id, [0, -0.64, -0.64], [0, 0, 0], 'cerebellum');
+  // Cerebelo: dos hemisferios con folia fina y vermis central.
+  const foliaPhase = (d) => Math.sin(54 * (d.y + 0.04 * d.z * d.z + 0.025 * d.x));
+  for (const side of [-1, 1]) {
+    const cerebellum = createDeformedEllipsoid(
+      [0.31, 0.19, 0.31], 44,
+      (d) => {
+        const valley = smoothstep(0.3, 1, -foliaPhase(d));
+        const medialNotch = gauss(d.x - side * 0.65, 0.25);
+        const posteriorNotch = gauss(d.z + 0.75, 0.12);
+        return 1 - 0.025 * valley - 0.04 * medialNotch - 0.05 * posteriorNotch;
+      },
+      {
+        post: (p) => { if (p.y > 0) p.y *= 0.72; },
+        shade: (d) => 1 - 0.34 * smoothstep(0.3, 1, -foliaPhase(d)),
+      },
+    );
+    applyVertexShading(cerebellum, def.color);
+    addMesh(group, cerebellum, createMaterial(def, { vertexColors: true }), def.id, [0.28 * side, -0.64, -0.64], [0, 0, 0], 'cerebellum');
+  }
+  const vermis = createDeformedEllipsoid([0.09, 0.16, 0.25], 18);
+  addMesh(group, vermis, createMaterial(def), def.id, [0, -0.64, -0.64], [0, 0, 0], 'cerebellum');
   return group;
 }
 

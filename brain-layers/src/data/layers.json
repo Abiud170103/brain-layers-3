@@ -39,6 +39,11 @@
         "name": "Cuerpo calloso",
         "description": "Gran haz de fibras que conecta los dos hemisferios cerebrales.",
         "function": "Permite que ambos hemisferios intercambien información y coordinen su actividad."
+      },
+      "fornix": {
+        "name": "Fórnix",
+        "description": "Tracto de sustancia blanca en forma de arco que une hipocampos y estructuras del sistema límbico.",
+        "function": "Participa en el circuito de memoria y en la conexión entre estructuras que forman recuerdos."
       }
     }
   },
@@ -80,6 +85,26 @@
         "name": "Hipocampo",
         "description": "Estructura curva en la cara interna del lóbulo temporal.",
         "function": "Es esencial para formar nuevos recuerdos y para la orientación espacial."
+      },
+      "hypothalamus": {
+        "name": "Hipotálamo",
+        "description": "Pequeña región situada por debajo del tálamo y junto al sistema ventricular.",
+        "function": "Regula la temperatura, el hambre, la sed, el sueño y la secreción hormonal."
+      },
+      "pinealGland": {
+        "name": "Glándula pineal",
+        "description": "Pequeña estructura endocrina situada cerca del techo del tercer ventrículo.",
+        "function": "Produce melatonina y ayuda a regular los ciclos circadianos."
+      },
+      "thirdVentricle": {
+        "name": "Tercer ventrículo",
+        "description": "Espacio medial relleno de líquido cefalorraquídeo situado entre los núcleos talámicos.",
+        "function": "Conduce el líquido cefalorraquídeo y forma parte del sistema ventricular."
+      },
+      "lateralVentricle": {
+        "name": "Ventrículos laterales",
+        "description": "Dos cavidades curvas que se extienden por los lóbulos frontal, temporal y occipital.",
+        "function": "Contienen líquido cefalorraquídeo y amortiguan el tejido cerebral."
       }
     }
   },

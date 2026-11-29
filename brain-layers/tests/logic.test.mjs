@@ -19,7 +19,10 @@ const clipping = new ClippingManager(scene, lm);
 // --- estructuras y metadatos
 const ids = new Set();
 scene.traverse((o) => { if (o.isMesh && o.userData.structureId) ids.add(o.userData.structureId); });
-const expected = ['corpusCallosum','thalamus','putamen','globusPallidus','amygdala','caudate','hippocampus','brainstem','cerebellum'];
+const expected = [
+  'corpusCallosum','fornix','thalamus','putamen','globusPallidus','amygdala','caudate','hippocampus',
+  'hypothalamus','pinealGland','thirdVentricle','lateralVentricle','brainstem','cerebellum',
+];
 check('ids de estructura', expected.every((e) => ids.has(e)), [...ids].join(','));
 for (const d of defs) for (const sid of Object.keys(d.structures ?? {})) {
   check(`info ${sid}`, ids.has(sid) && lm.getInfo(d.id, sid).name.length > 0);

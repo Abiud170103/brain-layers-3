@@ -11,7 +11,7 @@ Aplicación en tiempo real, ejecutable en el navegador, que presenta el cerebro 
 ### Estado actual
 
 - [x] Escena base con cámara orbital, iluminación y sombreado de Phong
-- [x] Geometría procedural por capa (mallas deformadas con ruido y campos de ondas), con rasgos anatómicos: lóbulos, cisuras, surco central, cerebelo y estructuras profundas
+- [x] Geometría procedural por capa con cisuras principales, giros temporales y centrales, fisura longitudinal, cerebelo bilateral con vermis y estructuras profundas ampliadas
 - [x] Visibilidad y opacidad por capa
 - [x] Planos de corte sagital, coronal y axial (posición ajustable e invertibles)
 - [x] Selección por rayos (con BVH), resaltado y panel de información
