@@ -199,109 +199,12 @@ function makeBrainPost(taper = 1, flat = 1) {
 
 function buildCranium(def) {
   const group = new THREE.Group();
-
-  // Bóveda craneal: más alta y ancha por los parietales, estrecha en las sienes
-  // y menos esférica hacia la frente y el occipucio que el elipsoide anterior.
-  const vault = createDeformedEllipsoid(
-    [1.24, 1.08, 1.58], 36,
-    (d) => {
-      const temporalIndent = gauss(d.x, 0.34) * smoothstep(-0.25, 0.45, d.y);
-      const frontalBoss = gauss(d.z - 0.72, 0.32) * smoothstep(-0.1, 0.55, d.y);
-      const parietalBoss = gauss(d.x, 0.42) * gauss(d.z - 0.05, 0.65) * smoothstep(0.25, 0.75, d.y);
-      const occipital = gauss(d.z + 0.72, 0.3) * gauss(d.y + 0.05, 0.6);
-      const texture = valueNoise3(d.x * 3.2, d.y * 3.2, d.z * 3.2, 11) - 0.5;
-      return 1 - 0.075 * temporalIndent + 0.035 * frontalBoss
-        + 0.05 * parietalBoss + 0.025 * occipital + 0.012 * texture;
-    },
-    {
-      post: (p, radii) => {
-        const ny = p.y / radii[1];
-        const nz = p.z / radii[2];
-        p.y *= 1 - 0.34 * smoothstep(-0.15, -1, ny);
-        p.z *= 1 - 0.12 * smoothstep(-0.15, -1, ny);
-        p.x *= 1 - 0.08 * smoothstep(-0.2, -0.9, ny);
-        p.z *= 1 - 0.12 * smoothstep(-0.1, 1, nz);
-        // Escote posterior para sugerir la base alrededor del foramen magnum.
-        p.y -= 0.1 * gauss(p.x / radii[0], 0.18) * gauss(p.z / radii[2] + 0.45, 0.25);
-      },
-    },
+  const geometry = createDeformedEllipsoid(
+    BRAIN_RADII.map((r) => r * 1.42), 24,
+    (d) => 1 + 0.025 * valueNoise3(d.x * 2, d.y * 2, d.z * 2, 11),
+    { post: makeBrainPost(0.5, 0.4) },
   );
-  addMesh(group, vault, createMaterial(def), def.id);
-
-  const bone = createMaterial(def);
-  bone.opacity = def.opacity;
-
-  // Frente facial más compacto que la bóveda y separado visualmente del cerebro.
-  const face = createDeformedEllipsoid(
-    [0.62, 0.48, 0.18], 18,
-    () => 1,
-    {
-      post: (p) => {
-        p.x *= 1 - 0.12 * gauss(p.y / 0.48, 0.55);
-        p.y *= 0.82;
-      },
-    },
-  );
-  addMesh(group, face, bone, def.id, [0, -0.58, 0.88]);
-
-  // Órbitas y cavidad nasal como concavidades oscuras sobre la cara anterior.
-  const socketGeometry = createDeformedEllipsoid([0.19, 0.16, 0.055], 12);
-  for (const side of [-1, 1]) {
-    const socket = new THREE.Mesh(socketGeometry, bone);
-    socket.position.set(0.34 * side, -0.43, 1.02);
-    socket.rotation.y = side * 0.12;
-    socket.userData.layerId = def.id;
-    group.add(socket);
-  }
-  const nasal = new THREE.Mesh(createDeformedEllipsoid([0.105, 0.18, 0.055], 12), bone);
-  nasal.position.set(0, -0.68, 1.03);
-  nasal.userData.layerId = def.id;
-  group.add(nasal);
-
-  // Arcos cigomáticos y procesos mastoideos acentúan las sienes y la base del cráneo.
-  for (const side of [-1, 1]) {
-    addTube(group, bone, def.id, [
-      [0.42, -0.38, 0.78],
-      [0.66, -0.36, 0.58],
-      [0.82, -0.34, 0.28],
-      [0.88, -0.42, -0.05],
-    ], 0.065, { side, structureId: null });
-
-    const mastoid = new THREE.Mesh(createDeformedEllipsoid([0.09, 0.18, 0.11], 12), bone);
-    mastoid.position.set(0.9 * side, -0.64, -0.08);
-    mastoid.userData.layerId = def.id;
-    group.add(mastoid);
-  }
-
-  // Mandíbula abierta en U, con mentón y ramas ascendentes.
-  addTube(group, bone, def.id, [
-    [0.72, -0.68, 0.42],
-    [0.64, -0.86, 0.58],
-    [0.42, -0.94, 0.78],
-    [0, -0.98, 0.84],
-    [-0.42, -0.94, 0.78],
-    [-0.64, -0.86, 0.58],
-    [-0.72, -0.68, 0.42],
-  ], 0.085);
-
-  // Suturas visibles sobre la bóveda: coronal, sagital y lambdoidea.
-  const sutureMaterial = createMaterial({
-    ...def,
-    color: '#f4efe2',
-    opacity: Math.min(def.opacity * 2.2, 0.38),
-  });
-  addTube(group, sutureMaterial, def.id, [
-    [-0.34, 0.52, 1.05], [-0.18, 0.82, 0.72], [0, 1.02, 0.42],
-    [0.18, 0.82, 0.72], [0.34, 0.52, 1.05],
-  ], 0.012);
-  addTube(group, sutureMaterial, def.id, [
-    [0, 1.03, 0.42], [0, 1.08, 0.05], [0, 1.03, -0.33],
-  ], 0.012);
-  addTube(group, sutureMaterial, def.id, [
-    [-0.75, 0.48, -0.75], [-0.48, 0.78, -0.86], [0, 0.92, -1.08],
-    [0.48, 0.78, -0.86], [0.75, 0.48, -0.75],
-  ], 0.012);
-
+  addMesh(group, geometry, createMaterial(def), def.id);
   return group;
 }
 
