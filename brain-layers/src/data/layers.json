@@ -1,0 +1,107 @@
+[
+  {
+    "id": "cranium",
+    "name": "Cráneo",
+    "description": "Estructura ósea que protege al encéfalo.",
+    "color": "#e8dcc4",
+    "opacity": 0.12,
+    "renderOrder": 6,
+    "function": "Protege mecánicamente al encéfalo y sirve de inserción a músculos de la cabeza y el cuello."
+  },
+  {
+    "id": "meninges",
+    "name": "Meninges",
+    "description": "Membranas (duramadre, aracnoides y piamadre) que envuelven y protegen el encéfalo.",
+    "color": "#c98a8a",
+    "opacity": 0.16,
+    "renderOrder": 5,
+    "function": "Amortiguan el encéfalo, contienen el líquido cefalorraquídeo y sostienen los vasos sanguíneos que lo irrigan."
+  },
+  {
+    "id": "cortex",
+    "name": "Corteza cerebral",
+    "description": "Capa externa de materia gris con circunvoluciones; sede de funciones superiores.",
+    "color": "#d9a3a3",
+    "opacity": 0.92,
+    "renderOrder": 4,
+    "function": "Procesa la información sensorial, planea y ejecuta movimientos y sustenta el lenguaje, la memoria y el razonamiento."
+  },
+  {
+    "id": "whiteMatter",
+    "name": "Sustancia blanca",
+    "description": "Axones mielinizados que conectan regiones del encéfalo, incluido el cuerpo calloso entre ambos hemisferios.",
+    "color": "#f2efe9",
+    "opacity": 0.7,
+    "renderOrder": 3,
+    "function": "Transmite señales entre regiones corticales y entre la corteza y el resto del sistema nervioso.",
+    "structures": {
+      "corpusCallosum": {
+        "name": "Cuerpo calloso",
+        "description": "Gran haz de fibras que conecta los dos hemisferios cerebrales.",
+        "function": "Permite que ambos hemisferios intercambien información y coordinen su actividad."
+      }
+    }
+  },
+  {
+    "id": "deepStructures",
+    "name": "Estructuras profundas",
+    "description": "Tálamo, núcleos basales (caudado, putamen, globo pálido), amígdala e hipocampo, ubicados bajo la sustancia blanca.",
+    "color": "#7aa6d6",
+    "opacity": 0.9,
+    "renderOrder": 2,
+    "function": "Regulan el movimiento, la emoción, la memoria y el relevo de información sensorial.",
+    "structures": {
+      "thalamus": {
+        "name": "Tálamo",
+        "description": "Masa de materia gris situada a ambos lados del tercer ventrículo.",
+        "function": "Retransmite hacia la corteza casi toda la información sensorial y participa en la atención y el sueño."
+      },
+      "putamen": {
+        "name": "Putamen",
+        "description": "Núcleo basal lateral, parte del cuerpo estriado.",
+        "function": "Participa en el control del movimiento y en el aprendizaje motor."
+      },
+      "globusPallidus": {
+        "name": "Globo pálido",
+        "description": "Núcleo basal situado medial al putamen.",
+        "function": "Modula la salida de las vías motoras de los núcleos basales."
+      },
+      "amygdala": {
+        "name": "Amígdala",
+        "description": "Conjunto de núcleos en la profundidad del lóbulo temporal.",
+        "function": "Procesa emociones, en especial el miedo, y las asocia con la memoria."
+      },
+      "caudate": {
+        "name": "Núcleo caudado",
+        "description": "Núcleo basal en forma de \"C\" que rodea al tálamo.",
+        "function": "Interviene en el control del movimiento, el aprendizaje y la planificación."
+      },
+      "hippocampus": {
+        "name": "Hipocampo",
+        "description": "Estructura curva en la cara interna del lóbulo temporal.",
+        "function": "Es esencial para formar nuevos recuerdos y para la orientación espacial."
+      }
+    }
+  },
+  {
+    "id": "brainstemCerebellum",
+    "name": "Tronco encefálico y cerebelo",
+    "description": "El tronco regula funciones vitales; el cerebelo coordina el movimiento y el equilibrio.",
+    "color": "#8fbf8f",
+    "opacity": 0.95,
+    "renderOrder": 1,
+    "function": "El tronco regula funciones vitales; el cerebelo afina la coordinación y el equilibrio.",
+    "structures": {
+      "brainstem": {
+        "name": "Tronco encefálico",
+        "description": "Formado por mesencéfalo, puente y bulbo raquídeo; conecta el cerebro con la médula espinal.",
+        "function": "Controla la respiración, el ritmo cardíaco y el estado de alerta, y conduce las vías motoras y sensitivas."
+      },
+      "cerebellum": {
+        "name": "Cerebelo",
+        "description": "Estructura posterior e inferior con láminas finas (folia) y dos hemisferios.",
+        "function": "Coordina el movimiento fino, mantiene el equilibrio y participa en el aprendizaje motor."
+      }
+    }
+  }
+]

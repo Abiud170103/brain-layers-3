@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cerebro 3D por capas</title>
+  <style>
+    [hidden] { display: none !important; }
+    html, body { margin: 0; height: 100%; background: #0e1116; color: #e6e9ef;
+                 font-family: system-ui, sans-serif; overflow: hidden; }
+    #viewport { position: fixed; inset: 0; }
+    .panel { padding: 12px 14px; background: rgba(20, 24, 32, 0.88); border: 1px solid #2a3140;
+             border-radius: 10px; font-size: 14px; }
+    .panel h1 { font-size: 15px; margin: 0 0 10px; }
+    #sidebar { position: fixed; top: 16px; left: 16px; width: 260px; max-height: calc(100vh - 32px);
+               overflow-y: auto; display: flex; flex-direction: column; gap: 12px; }
+    label { display: flex; align-items: center; gap: 8px; padding: 4px 0; cursor: pointer; }
+    small { opacity: 0.6; }
+    .swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; flex: none; }
+    .clip-row { padding-bottom: 8px; }
+    .clip-row button { margin-top: 4px; font: inherit; font-size: 12px; padding: 3px 8px; color: inherit;
+                       background: #1b2130; border: 1px solid #2a3140; border-radius: 6px; cursor: pointer; }
+    .clip-row button:disabled { opacity: 0.4; cursor: default; }
+    #info-panel { position: fixed; top: 16px; right: 16px; width: 300px; max-height: calc(100vh - 32px); overflow-y: auto; }
+    .info-header { display: flex; align-items: center; gap: 8px; }
+    .info-header h2 { font-size: 16px; margin: 0; flex: 1; }
+    .info-header button { font-size: 20px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
+    .info-layer { margin: 6px 0 0; font-size: 12px; opacity: 0.65; }
+    .info-field h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.6; margin: 12px 0 2px; }
+    .info-field p { margin: 0; line-height: 1.45; }
+    #tooltip { position: fixed; pointer-events: none; padding: 3px 8px; font-size: 12px; border-radius: 6px;
+               background: rgba(20, 24, 32, 0.95); border: 1px solid #2a3140; white-space: nowrap; }
+    #hint { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 12px; opacity: 0.55; pointer-events: none; }
+    #fps { position: fixed; bottom: 12px; right: 16px; font-size: 12px; opacity: 0.7; }
+    @media (max-width: 720px) {
+      #sidebar { width: 200px; }
+      #info-panel { top: auto; bottom: 16px; left: 16px; right: 16px; width: auto; max-height: 40vh; }
+      #hint { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="viewport"></div>
+  <aside id="sidebar">
+    <section class="panel" id="layer-panel">
+      <h1>Capas anatómicas</h1>
+      <div id="layer-list"></div>
+    </section>
+    <section class="panel" id="clip-panel">
+      <h1>Planos de corte</h1>
+      <div id="clip-list"></div>
+    </section>
+  </aside>
+  <section class="panel" id="info-panel" hidden></section>
+  <div id="tooltip" hidden></div>
+  <div id="hint">Clic en una estructura para ver su información · Esc para deseleccionar</div>
+  <div id="fps"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
