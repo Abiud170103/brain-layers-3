@@ -4,7 +4,7 @@ Registro para la sección "Uso de Herramientas de IA" del documento técnico (ex
 
 | Fecha | Herramienta | Propósito | Componentes | Revisión y contribución propia del equipo |
 | --- | --- | --- | --- | --- |
-| 2026-11-18 | Claude (Anthropic) | Generación inicial de estructura del repositorio y escena base | `SceneManager`, `LayerFactory`, `LayerManager`, `LayerPanel`, `noise.js`, README | _Completar: qué revisaste, qué modificaste, qué decisiones tomaste_ |
+| 2026-11-18 | Claude (Anthropic) | Generación inicial de estructura del repositorio y escena base | `SceneManager`, `LayerFactory`, `LayerManager`, `LayerPanel`, `noise.js`, README | 
 | 2026-11-20 | Claude (Anthropic) | Refinamiento de la forma del cerebro (lóbulos, cisuras, surcos, sombreado por vértice) | `LayerFactory.js`, `layers.json` | _Completar: qué parámetros ajustaste y por qué_ |
 | 2026-11-22 | Claude (Anthropic) | Anatomía más cercana: surco central, polo temporal, patrón de surcos por suma de ondas, cerebelo, tronco, cuerpo calloso, caudado e hipocampo | `LayerFactory.js`, `layers.json` | _Completar: qué parámetros ajustaste y por qué_ |
 | 2026-11-22 | Claude (Anthropic) | Planos de corte, selección por rayos con BVH, resaltado, paneles de interfaz y pruebas automáticas | `ClippingManager`, `Picker`, `bvh.js`, `LayerManager`, `ClipPanel`, `InfoPanel`, `main.js`, `tests/logic.test.mjs`, textos de `layers.json` | _Completar: qué revisaste, qué modificaste; verifica el contenido anatómico de `layers.json` con tu bibliografía_ |
